@@ -138,8 +138,6 @@ export function buildSheetsPdfDoc(
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
-  doc.setTextColor(MUTED.r, MUTED.g, MUTED.b);
-  doc.text(`Referente a ${fmtDateLong(opDate)}`, 40, 132);
   doc.setTextColor(INK.r, INK.g, INK.b);
 
   // Two-column meta table
@@ -309,16 +307,11 @@ export function buildSheetsPdfDoc(
       columnStyles: Object.fromEntries(
         cols.map((c, i) => {
           const style: any = { halign: c.numeric ? "right" : "left" };
-          if (c.key === "mun" || c.key === "municipio") {
-            style.cellWidth = cols.length > 15 ? 85 : 130;
-          } else if (c.key === "data") {
-            style.cellWidth = 65;
-          } else if (c.key === "horario") {
-            style.cellWidth = 50;
-          } else if (c.key === "natureza") {
-            style.cellWidth = 90;
-          } else if (c.key === "area" || c.key === "agua") {
-            style.cellWidth = 60;
+          const col0Width = cols.length > 15 ? 85 : 130;
+          if (i === 0) {
+            style.cellWidth = col0Width;
+          } else {
+            style.cellWidth = (555.28 - col0Width) / (cols.length - 1);
           }
           return [i, style];
         }),
@@ -515,10 +508,6 @@ export function buildSheetsPdfDoc(
     doc.setFont("helvetica", "normal");
     doc.setFontSize(7.5);
     doc.setTextColor(MUTED.r, MUTED.g, MUTED.b);
-    doc.text("CBMAM · Comando Integrado · Operação Amazonas + Verde", 20, pageH - 14);
-    doc.text(`Relatório referente a ${fmtDateBR(opDate)}`, pageW / 2, pageH - 14, {
-      align: "center",
-    });
     doc.text(`Página ${i} de ${pageCount}`, pageW - 20, pageH - 14, { align: "right" });
   }
 
