@@ -89,7 +89,7 @@ export async function loadLatestDriveReport(
 
   const data: SheetsData = {
     header: {
-      titulo: "Relatório Diário — Comando Integrado",
+      titulo: "Relatório Diário — Sala de Situação",
       periodo: `${dateStr} · ${shiftLabel}`,
       proximoPeriodo: "",
       reuniaoPlanejamento: `${dateStr} – 8H15`,
@@ -161,7 +161,7 @@ export async function loadReportByDate(
 
   const data: SheetsData = {
     header: {
-      titulo: "Relatório Diário — Comando Integrado",
+      titulo: "Relatório Diário — Sala de Situação",
       periodo: `${dateStr} · ${shiftLabel}`,
       proximoPeriodo: "",
       reuniaoPlanejamento: `${dateStr} – 8H15`,

@@ -4,6 +4,7 @@ import autoTable from "jspdf-autotable";
 import type { SheetsData } from "./sheets.types";
 import { NF } from "./formatters";
 import { fmtDateBR, fmtDateLong, fmtDateStamp, filterOccurrencesByDate } from "./report-date";
+import { CBMAM_LOGO_BASE64 } from "./cbmam-logo";
 
 /** Filename convention used by both preview and download. */
 export function reportFilename(reportDate: Date | null, generatedAt: Date = new Date()) {
@@ -83,31 +84,26 @@ export function buildSheetsPdfDoc(
     doc.setFillColor(BRAND_LIGHT.r, BRAND_LIGHT.g, BRAND_LIGHT.b);
     doc.triangle(pageW - 220, 3, pageW, 3, pageW, 85, "F");
 
-    // Emblem placeholder (circular ring with initials)
-    const cx = 46;
-    const cy = 44;
-    doc.setDrawColor(GOLD.r, GOLD.g, GOLD.b);
-    doc.setLineWidth(1.5);
-    doc.circle(cx, cy, 22, "S");
-    doc.setLineWidth(0.6);
-    doc.circle(cx, cy, 18, "S");
-    doc.setTextColor(GOLD.r, GOLD.g, GOLD.b);
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(11);
-    doc.text("CBM", cx, cy - 1, { align: "center" });
-    doc.setFontSize(8);
-    doc.text("AM", cx, cy + 9, { align: "center" });
+    // Official CBMAM Emblem (Brasão)
+    try {
+      doc.addImage(CBMAM_LOGO_BASE64, "PNG", 24, 12, 48, 56);
+    } catch {
+      // Fallback ring if image fails
+      const cx = 46;
+      const cy = 44;
+      doc.setDrawColor(GOLD.r, GOLD.g, GOLD.b);
+      doc.setLineWidth(1.5);
+      doc.circle(cx, cy, 22, "S");
+    }
 
     // Titles
     doc.setTextColor(255, 255, 255);
     doc.setFont("helvetica", "bold");
-    doc.setFontSize(9);
-    doc.text("REPÚBLICA FEDERATIVA DO BRASIL", 82, 22);
-    doc.setFontSize(12);
-    doc.text("CORPO DE BOMBEIROS MILITAR DO AMAZONAS", 82, 37);
+    doc.setFontSize(13);
+    doc.text("CORPO DE BOMBEIROS MILITAR DO AMAZONAS", 84, 32);
     doc.setFont("helvetica", "normal");
-    doc.setFontSize(8);
-    doc.text("Comando Integrado — Operação Amazonas + Verde", 82, 50);
+    doc.setFontSize(9.5);
+    doc.text("Operação Amazonas + Verde", 84, 48);
 
     // Right side — document identification
     doc.setFont("helvetica", "bold");
@@ -330,8 +326,8 @@ export function buildSheetsPdfDoc(
       pageBreak: "auto",
       didDrawPage: (hookData: any) => {
         const current = hookData.pageNumber;
-        if (current !== lastDrawnPage) {
-          // Continuation page: reprint institutional header and section bar.
+        if (current > sectionStartPage && current !== lastDrawnPage) {
+          // Continuation page: reprint institutional header and section bar with (continuação).
           drawInstitutionalHeader();
           drawSectionTitleBar(romanIndex, title, subtitle, HEADER_RESERVED, true);
           lastDrawnPage = current;

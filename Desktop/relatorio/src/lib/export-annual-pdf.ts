@@ -2,6 +2,7 @@ import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import type { AnnualYearSummary } from "./annual-reports.functions";
 import { NF } from "./formatters";
+import { CBMAM_LOGO_BASE64 } from "./cbmam-logo";
 
 /**
  * Relatórios consolidados de incêndios:
@@ -36,19 +37,15 @@ function drawHeader(doc: jsPDF, pageW: number, title: string, subtitle: string) 
   doc.setFillColor(BRAND_LIGHT.r, BRAND_LIGHT.g, BRAND_LIGHT.b);
   doc.triangle(pageW - 170, 3, pageW, 3, pageW, 67, "F");
 
-  const cx = 42;
-  const cy = 36;
-  doc.setDrawColor(GOLD.r, GOLD.g, GOLD.b);
-  doc.setLineWidth(1.4);
-  doc.circle(cx, cy, 18, "S");
-  doc.setLineWidth(0.6);
-  doc.circle(cx, cy, 15, "S");
-  doc.setTextColor(GOLD.r, GOLD.g, GOLD.b);
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(9);
-  doc.text("CBM", cx, cy - 1, { align: "center" });
-  doc.setFontSize(7);
-  doc.text("AM", cx, cy + 8, { align: "center" });
+  try {
+    doc.addImage(CBMAM_LOGO_BASE64, "PNG", 24, 10, 36, 44);
+  } catch {
+    const cx = 42;
+    const cy = 36;
+    doc.setDrawColor(GOLD.r, GOLD.g, GOLD.b);
+    doc.setLineWidth(1.4);
+    doc.circle(cx, cy, 18, "S");
+  }
 
   doc.setTextColor(255, 255, 255);
   doc.setFont("helvetica", "bold");
