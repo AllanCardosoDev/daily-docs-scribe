@@ -409,6 +409,7 @@ CREATE TABLE public.daily_reports (
   recursos jsonb NOT NULL DEFAULT '[]'::jsonb,
   incendios jsonb NOT NULL DEFAULT '[]'::jsonb,
   outras jsonb NOT NULL DEFAULT '[]'::jsonb,
+  dados_complementares jsonb NOT NULL DEFAULT '{}'::jsonb,
   notes text,
   version integer NOT NULL DEFAULT 1,
   created_by uuid REFERENCES auth.users(id) ON DELETE SET NULL,

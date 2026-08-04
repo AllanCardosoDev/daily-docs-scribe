@@ -25,6 +25,10 @@ import { DailyReportAuditDialog } from "@/components/dashboard/DailyReportAuditD
 import { DriveImportDialog } from "@/components/dashboard/DriveImportDialog";
 import { MunicipioPicker } from "@/components/dashboard/MunicipiosDialog";
 import { DailyReportExportCard } from "@/components/dashboard/DailyReportExportCard";
+import {
+  DadosComplementaresForm,
+  type DadosComplementaresState,
+} from "@/components/dashboard/DadosComplementaresForm";
 
 export const Route = createFileRoute("/_authenticated/registro")({
   head: () => ({
@@ -87,6 +91,7 @@ function RegistroPage() {
   const [recursos, setRecursos] = useState<RecursoRow[]>([]);
   const [incendios, setIncendios] = useState<IncendioRow[]>([]);
   const [outras, setOutras] = useState<OutraRow[]>([]);
+  const [dadosComplementares, setDadosComplementares] = useState<DadosComplementaresState>({});
   const [notes, setNotes] = useState<string>("");
 
   /** Marca edições ainda não salvas — evita que um refetch em segundo plano
@@ -130,6 +135,7 @@ function RegistroPage() {
       setRecursos([]);
       setIncendios([]);
       setOutras([]);
+      setDadosComplementares({});
       setNotes("");
       return;
     }
@@ -139,6 +145,7 @@ function RegistroPage() {
     setRecursos(manausFirst((row?.recursos as RecursoRow[]) ?? []));
     setIncendios(manausFirst((row?.incendios as IncendioRow[]) ?? []));
     setOutras(manausFirst((row?.outras as OutraRow[]) ?? []));
+    setDadosComplementares((row?.dados_complementares as DadosComplementaresState) ?? {});
     setNotes(row?.notes ?? "");
     loadedKeyRef.current = key;
     dirtyRef.current = false;
@@ -148,22 +155,16 @@ function RegistroPage() {
 
   /** Municípios já presentes em qualquer seção do registro. */
   const municipiosNoRegistro = useMemo(() => {
-    const set = new Set<string>();
-    for (const list of [efetivo, recursos, incendios, outras]) {
-      for (const r of list as Array<{ mun: string }>) {
-        const v = (r.mun ?? "").trim();
-        if (v) set.add(v);
-      }
-    }
-    return Array.from(set);
+    const s = new Set<string>();
+    for (const r of efetivo) if (r.mun) s.add(r.mun);
+    for (const r of recursos) if (r.mun) s.add(r.mun);
+    for (const r of incendios) if (r.mun) s.add(r.mun);
+    for (const r of outras) if (r.mun) s.add(r.mun);
+    return Array.from(s);
   }, [efetivo, recursos, incendios, outras]);
 
-  /** Inclui o município em todas as seções, sem duplicar linhas existentes. */
   function addMunicipio(name: string) {
-    dirtyRef.current = true;
-    const key = name.trim().toLowerCase();
-    const has = (list: Array<{ mun: string }>) =>
-      list.some((r) => (r.mun ?? "").trim().toLowerCase() === key);
+    const has = (arr: { mun: string }[]) => arr.some((x) => x.mun.toLowerCase() === name.toLowerCase());
     let added = false;
     if (!has(efetivo)) {
       setEfetivo((p) => [...p, { ...EFETIVO_EMPTY, mun: name }]);
@@ -198,6 +199,7 @@ function RegistroPage() {
           recursos: recursos as any,
           incendios,
           outras,
+          dados_complementares: dadosComplementares as any,
           notes,
         },
       }),
@@ -374,6 +376,7 @@ function RegistroPage() {
             <TabsTrigger value="recursos">Recursos</TabsTrigger>
             <TabsTrigger value="incendios">Incêndios</TabsTrigger>
             <TabsTrigger value="outras">Ocorrências</TabsTrigger>
+            <TabsTrigger value="complementares">Dados Complementares (API)</TabsTrigger>
             <TabsTrigger value="notas">Observações</TabsTrigger>
           </TabsList>
 
@@ -496,6 +499,14 @@ function RegistroPage() {
                   <NumCell v={r.servicos} on={(v) => patch({ servicos: v })} disabled={!canEdit} />
                 </>
               )}
+            />
+          </TabsContent>
+
+          <TabsContent value="complementares">
+            <DadosComplementaresForm
+              value={dadosComplementares}
+              onChange={mark(setDadosComplementares)}
+              canEdit={canEdit}
             />
           </TabsContent>
 

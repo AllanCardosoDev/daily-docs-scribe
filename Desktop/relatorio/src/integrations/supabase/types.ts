@@ -33,6 +33,7 @@ export type Database = {
         Row: {
           created_at: string;
           created_by: string | null;
+          dados_complementares: Json;
           efetivo: Json;
           id: string;
           incendios: Json;
@@ -48,6 +49,7 @@ export type Database = {
         Insert: {
           created_at?: string;
           created_by?: string | null;
+          dados_complementares?: Json;
           efetivo?: Json;
           id?: string;
           incendios?: Json;
@@ -63,6 +65,7 @@ export type Database = {
         Update: {
           created_at?: string;
           created_by?: string | null;
+          dados_complementares?: Json;
           efetivo?: Json;
           id?: string;
           incendios?: Json;
