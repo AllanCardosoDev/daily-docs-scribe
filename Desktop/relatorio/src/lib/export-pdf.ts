@@ -307,7 +307,21 @@ export function buildSheetsPdfDoc(
       bodyStyles: { textColor: [INK.r, INK.g, INK.b] },
       alternateRowStyles: { fillColor: [ROW_ALT.r, ROW_ALT.g, ROW_ALT.b] },
       columnStyles: Object.fromEntries(
-        cols.map((c, i) => [i, c.numeric ? { halign: "right" } : {}]),
+        cols.map((c, i) => {
+          const style: any = { halign: c.numeric ? "right" : "left" };
+          if (c.key === "mun" || c.key === "municipio") {
+            style.cellWidth = cols.length > 15 ? 85 : 130;
+          } else if (c.key === "data") {
+            style.cellWidth = 65;
+          } else if (c.key === "horario") {
+            style.cellWidth = 50;
+          } else if (c.key === "natureza") {
+            style.cellWidth = 90;
+          } else if (c.key === "area" || c.key === "agua") {
+            style.cellWidth = 60;
+          }
+          return [i, style];
+        }),
       ),
       // Reserve room at the top of every continuation page for the reprinted
       // institutional header + the section title bar, so the block stays
