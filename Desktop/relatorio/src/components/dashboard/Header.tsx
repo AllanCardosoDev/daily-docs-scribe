@@ -15,6 +15,7 @@ import {
   CalendarDays,
   ClipboardList,
   BarChart3,
+  Flame,
 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { useAuthEmail, useSignOut } from "@/hooks/use-auth-session";
@@ -159,6 +160,11 @@ export const DashboardHeader = memo(function DashboardHeader({
                 <Link to="/escala">
                   <CalendarDays className="w-4 h-4 mr-2" /> Escala da Sala de Situação
                 </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <a href="/grupo-adicional.html" target="_blank" rel="noopener noreferrer">
+                  <Flame className="w-4 h-4 mr-2 text-emerald-700" /> Portal API Incêndios
+                </a>
               </DropdownMenuItem>
               {isAdmin && (
                 <DropdownMenuItem onClick={onOpenSettings}>
