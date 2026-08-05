@@ -247,7 +247,15 @@ export function buildSheetsPdfDoc(
       cols.map((c) => {
         if (c.key === "total" && c.numeric === true) {
           const rowTotal = cols
-            .filter((col) => col.numeric && col.key !== "total")
+            .filter(
+              (col) =>
+                col.numeric &&
+                col.key !== "total" &&
+                col.key !== "total_periodo" &&
+                col.key !== "focos" &&
+                col.key !== "sat" &&
+                col.key !== "area",
+            )
             .reduce((s, col) => s + (Number(r[col.key]) || 0), 0);
           return NF.format(rowTotal);
         }
@@ -266,7 +274,15 @@ export function buildSheetsPdfDoc(
               return (
                 acc +
                 cols
-                  .filter((col) => col.numeric && col.key !== "total")
+                  .filter(
+                    (col) =>
+                      col.numeric &&
+                      col.key !== "total" &&
+                      col.key !== "total_periodo" &&
+                      col.key !== "focos" &&
+                      col.key !== "sat" &&
+                      col.key !== "area",
+                  )
                   .reduce((s, col) => s + (Number(r[col.key]) || 0), 0)
               );
             }
