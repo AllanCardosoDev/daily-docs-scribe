@@ -17,6 +17,7 @@ import { Route as AuthenticatedTotaisRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedRegistroRouteImport } from './routes/_authenticated/registro'
 import { Route as AuthenticatedPainelRouteImport } from './routes/_authenticated/painel'
 import { Route as AuthenticatedEscalaRouteImport } from './routes/_authenticated/escala'
+import { Route as ApiPublicGrupoAdicionalIncendioRouteImport } from './routes/api/public/grupo-adicional-incendio'
 import { Route as ApiPublicDriveSyncRouteImport } from './routes/api/public/drive-sync'
 
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -58,6 +59,12 @@ const AuthenticatedEscalaRoute = AuthenticatedEscalaRouteImport.update({
   path: '/escala',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiPublicGrupoAdicionalIncendioRoute =
+  ApiPublicGrupoAdicionalIncendioRouteImport.update({
+    id: '/api/public/grupo-adicional-incendio',
+    path: '/api/public/grupo-adicional-incendio',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicDriveSyncRoute = ApiPublicDriveSyncRouteImport.update({
   id: '/api/public/drive-sync',
   path: '/api/public/drive-sync',
@@ -73,6 +80,7 @@ export interface FileRoutesByFullPath {
   '/registro': typeof AuthenticatedRegistroRoute
   '/totais': typeof AuthenticatedTotaisRoute
   '/api/public/drive-sync': typeof ApiPublicDriveSyncRoute
+  '/api/public/grupo-adicional-incendio': typeof ApiPublicGrupoAdicionalIncendioRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -83,6 +91,7 @@ export interface FileRoutesByTo {
   '/registro': typeof AuthenticatedRegistroRoute
   '/totais': typeof AuthenticatedTotaisRoute
   '/api/public/drive-sync': typeof ApiPublicDriveSyncRoute
+  '/api/public/grupo-adicional-incendio': typeof ApiPublicGrupoAdicionalIncendioRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -95,6 +104,7 @@ export interface FileRoutesById {
   '/_authenticated/registro': typeof AuthenticatedRegistroRoute
   '/_authenticated/totais': typeof AuthenticatedTotaisRoute
   '/api/public/drive-sync': typeof ApiPublicDriveSyncRoute
+  '/api/public/grupo-adicional-incendio': typeof ApiPublicGrupoAdicionalIncendioRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -107,6 +117,7 @@ export interface FileRouteTypes {
     | '/registro'
     | '/totais'
     | '/api/public/drive-sync'
+    | '/api/public/grupo-adicional-incendio'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -117,6 +128,7 @@ export interface FileRouteTypes {
     | '/registro'
     | '/totais'
     | '/api/public/drive-sync'
+    | '/api/public/grupo-adicional-incendio'
   id:
     | '__root__'
     | '/'
@@ -128,6 +140,7 @@ export interface FileRouteTypes {
     | '/_authenticated/registro'
     | '/_authenticated/totais'
     | '/api/public/drive-sync'
+    | '/api/public/grupo-adicional-incendio'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -136,6 +149,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ApiPublicDriveSyncRoute: typeof ApiPublicDriveSyncRoute
+  ApiPublicGrupoAdicionalIncendioRoute: typeof ApiPublicGrupoAdicionalIncendioRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -196,6 +210,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedEscalaRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/grupo-adicional-incendio': {
+      id: '/api/public/grupo-adicional-incendio'
+      path: '/api/public/grupo-adicional-incendio'
+      fullPath: '/api/public/grupo-adicional-incendio'
+      preLoaderRoute: typeof ApiPublicGrupoAdicionalIncendioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/drive-sync': {
       id: '/api/public/drive-sync'
       path: '/api/public/drive-sync'
@@ -229,6 +250,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ApiPublicDriveSyncRoute: ApiPublicDriveSyncRoute,
+  ApiPublicGrupoAdicionalIncendioRoute: ApiPublicGrupoAdicionalIncendioRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
